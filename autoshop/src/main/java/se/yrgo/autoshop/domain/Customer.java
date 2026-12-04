@@ -3,6 +3,8 @@ package se.yrgo.autoshop.domain;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,7 +19,9 @@ public class Customer {
     private Long id;
     private String name;
     private String phoneNumber;
+    
     @OneToMany(mappedBy = "customer")
+    @JsonIgnore
     private List<Vehicle> vehicles = new ArrayList<>();
 
     public Customer(Long id, String name, String phoneNumber) {
